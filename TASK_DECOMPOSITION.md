@@ -1,0 +1,29 @@
+# Lab 6 task decomposition
+
+Status: planned. Tasks are executed in ID order, with one commit per task. The repository started empty; legacy fixes are enforced in the new implementation and verified by source inspection.
+
+| ID | Task and exact files | Depends on | Verifiable acceptance criteria |
+| --- | --- | --- | --- |
+| T01 | Bootstrap React 19, Vite, strict TypeScript, dependencies, example environment: `package.json`, `package-lock.json`, `index.html`, `tsconfig.json`, `tsconfig.app.json`, `vite.config.ts`, `.gitignore`, `.env.example`, `src/vite-env.d.ts`, `src/main.tsx`, `src/App.tsx` | Phase 1 | `createRoot` renders `App` inside `StrictMode`; strict typecheck and build pass; no hardcoded credentials. |
+| T02 | Define runtime contracts: `src/types/post.ts`, `src/types/story.ts`, `src/types/auth.ts` | T01 | Zod v4 `safeParse` schemas cover posts, stories, credentials, and registration; inferred types contain no `any`. |
+| T03 | Implement Firebase and auth boundary: `src/lib/firebase.ts`, `src/hooks/useAuth.ts` | T02 | Modular Firebase imports; all config comes from `VITE_*`; auth listener subscribes once and unsubscribes; invalid external user data cannot enter app state. |
+| T04 | Implement realtime delta hook: `src/hooks/useSocialFeed.ts`, `src/hooks/usePusherDelta.ts` | T02 | `inserted` payload uses `PostSchema.safeParse`; duplicate `_id` is ignored; channel, subscription, and connection are fully cleaned up; no full-feed refetch. |
+| T05 | Build accessible feed UI: `src/components/StoriesStrip.tsx`, `src/components/PostStream.tsx`, `src/App.tsx`, `src/styles.css` | T02, T04 | Stories are named; posts use stable keys; Like, Verify, Share are keyboard operable buttons with dynamic labels and pressed states; focus is visible; text and controls meet WCAG 2.2 AA contrast, target size, and semantics. |
+| T06 | Build accessible evidence form and dialog: `src/components/EvidenceUploadForm.tsx`, `src/components/EvidenceDialog.tsx`, `src/App.tsx`, `src/styles.css` | T05 | Native form submission and browser `FormData`; each input has a `useId` linked label; dialog has an accessible name, closes by keyboard, and returns focus; status is announced; no manual multipart headers. |
+| T07 | Add auth dialog and validated submission: `src/components/AuthDialog.tsx`, `src/App.tsx`, `src/styles.css` | T03, T06 | Login and registration validate with Zod before Firebase calls; native forms, linked labels, keyboard accessible dialog, visible focus, and announced errors satisfy WCAG 2.2 AA. |
+
+## Verification matrix
+
+| Task | React 19 createRoot | TS strict + Zod v4 | Firebase modular | Native FormData | Pusher delta + teardown | WCAG 2.2 AA |
+| --- | --- | --- | --- | --- | --- | --- |
+| T01 | Verify root | Verify compiler/dependency | Verify dependency | N/A | Verify dependency | Verify document language |
+| T02 | N/A | Verify schemas | N/A | N/A | Verify Post contract | N/A |
+| T03 | N/A | Validate external auth state | Verify imports/listener | N/A | N/A | N/A |
+| T04 | N/A | Validate realtime payload | N/A | N/A | Verify dedupe/cleanup | N/A |
+| T05 | Verify mounted UI | Typed props | N/A | N/A | Consume hook | Verify buttons, names, focus, contrast |
+| T06 | N/A | Validate submission | N/A | Verify native API | N/A | Verify form, labels, dialog, status |
+| T07 | N/A | Validate credentials | Verify auth calls | N/A | N/A | Verify form, labels, dialog, errors |
+
+`src/hooks/useSocialFeed.ts` follows the Sprint 1 code contract. `src/hooks/usePusherDelta.ts` exports a wrapper around that hook so both named specifications are met without duplicate subscriptions.
+
+For every task: run `npx tsc --noEmit` and `npm run build`, inspect for secrets, JSX logging, and missing keys, update its status here, then stage and commit only that task's files.
