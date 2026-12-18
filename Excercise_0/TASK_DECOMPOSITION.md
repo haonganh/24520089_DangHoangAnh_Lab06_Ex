@@ -1,6 +1,6 @@
 ﻿# Lab 6 task decomposition
 
-Status: **T01-T07 complete.** All paths below are relative to `Excercise_1/`, except the repository-level `.gitignore`. The repository started empty, so legacy fixes were enforced in the new implementation.
+Status: **T01-T07 complete.** All paths below are relative to `Excercise_0/`, except the repository-level `.gitignore`. The repository started empty, so legacy fixes were enforced in the new implementation.
 
 | ID | Status | Commit | Task and exact files | Depends on | Verifiable acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Status: **T01-T07 complete.** All paths below are relative to `Excercise_1/`, ex
 ## Completed verification
 
 - `npx tsc --noEmit`: passed with zero errors.
-- `npm run build`: passed after moving the project into `Excercise_1/`.
+- `npm run build`: passed after moving the project into `Excercise_0/`.
 - Source inspection: no hardcoded credentials, `console.log` in JSX, or missing post/story keys found.
 - WCAG 2.2 AA: semantic controls, labels, dialog names, and visible focus were implemented. Automated or manual accessibility auditing has not been completed, so full conformance is not yet verified.
 - Runtime integrations need values from `.env.example`; the local shell runs without them. Public deployment is disabled; use the local Vite server to test.
