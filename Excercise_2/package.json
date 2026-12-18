@@ -15,6 +15,7 @@
   "type": "module",
   "dependencies": {
     "@ai-sdk/google": "^4.0.145",
+    "@ai-sdk/mcp": "^2.0.119",
     "@google/genai": "^3.11.1",
     "@modelcontextprotocol/express": "^2.0.3",
     "@modelcontextprotocol/node": "^2.1.3",

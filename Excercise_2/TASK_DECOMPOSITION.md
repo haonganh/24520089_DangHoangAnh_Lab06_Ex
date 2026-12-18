@@ -8,7 +8,7 @@ Status: Phase 1 planning. All paths below are inside `Excercise_2/`; each task i
 | T02 | Done | `mcp-server/src/index.ts` | T01 | Read-only component lookup and structured patch proposal registered via `server.registerTool(name, { description, inputSchema, outputSchema }, handler)`; expected failures return `isError` content; no disk writes. |
 | T03 | Done | `mcp-server/src/stdio.ts`, `mcp-server/src/http.ts` | T02 | stdio emits JSON-RPC only on stdout; diagnostics use stderr. Streamable HTTP binds `127.0.0.1`, rejects mismatched Origin with 403, and handles client sessions safely. |
 | T04 | Done | `agent/src/qaAgent.ts`, `agent/src/tools.ts` | T02,T03 | Bounded `ToolLoopAgent` uses `stopWhen: isStepCount(20)` and `toolApproval: { applyPatch: 'user-approval' }` or equivalent SDK approval gate; no autonomous file mutation. |
-| T05 | Planned | `mcp.config.json`, `agent/src/browserQa.ts` | T03,T04 | Connect custom, `@playwright/mcp` and `chrome-devtools-mcp`; inspect `browser_snapshot` accessibility tree for headings, names, roles, keyboard access, focus and WCAG 2.2 AA; inspect LCP/INP, CORS, payload and console evidence. |
+| T05 | Done | `mcp.config.json`, `agent/src/browserQa.ts` | T03,T04 | Connect custom, `@playwright/mcp` and `chrome-devtools-mcp`; inspect `browser_snapshot` accessibility tree for headings, names, roles, keyboard access, focus and WCAG 2.2 AA; inspect LCP/INP, CORS, payload and console evidence. |
 | T06 | Planned | `README.md`, `TASK_DECOMPOSITION.md` | T01-T05 | Reproducible local setup, transport/security tests, bounded-loop checks, limitations and verified results documented. |
 
 ## Verification mapping
@@ -23,6 +23,7 @@ Status: Phase 1 planning. All paths below are inside `Excercise_2/`; each task i
 | T06 | Recheck | Recheck | Test 403 and error frame | Test approval | Record WCAG findings | Final audit |
 
 Before each commit run `npx tsc --noEmit`, inspect banned imports and stdout logging, run applicable transport/agent tests, update task status, then stage and commit only that task's files. Browser accessibility and performance findings must be reported as observations, not assumed compliance.
+
 
 
 
