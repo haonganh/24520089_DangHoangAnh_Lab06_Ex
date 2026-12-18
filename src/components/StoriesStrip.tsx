@@ -1,0 +1,3 @@
+import type { Story, StoryProps } from '../types/story';
+function StoryCard({ story }: StoryProps) { return <li className="story"><span aria-hidden="true">●</span><div><strong>{story.title}</strong><small>{story.detail}</small></div></li>; }
+export function StoriesStrip({ stories }: { stories: Story[] }) { return <section className="panel" aria-labelledby="stories-title"><div className="section-head"><div><span className="eyebrow">LIVE INCIDENT LOG</span><h2 id="stories-title">Stories</h2></div><span>{stories.length} updates</span></div><ul className="stories">{stories.length ? stories.map(story => <StoryCard key={story._id} story={story} />) : <li className="muted">New incident updates will appear here.</li>}</ul></section>; }

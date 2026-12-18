@@ -1,6 +1,6 @@
 ﻿# Lab 6 task decomposition
 
-Status: T01-T04 complete; T05-T07 planned. Tasks are executed in ID order, with one commit per task. The repository started empty; legacy fixes are enforced in the new implementation and verified by source inspection.
+Status: T01-T05 complete; T06-T07 planned. Tasks are executed in ID order, with one commit per task. The repository started empty; legacy fixes are enforced in the new implementation and verified by source inspection.
 
 | ID | Task and exact files | Depends on | Verifiable acceptance criteria |
 | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ Status: T01-T04 complete; T05-T07 planned. Tasks are executed in ID order, with 
 `src/hooks/useSocialFeed.ts` follows the Sprint 1 code contract. `src/hooks/usePusherDelta.ts` exports a wrapper around that hook so both named specifications are met without duplicate subscriptions.
 
 For every task: run `npx tsc --noEmit` and `npm run build`, inspect for secrets, JSX logging, and missing keys, update its status here, then stage and commit only that task's files.
+
 
 
 

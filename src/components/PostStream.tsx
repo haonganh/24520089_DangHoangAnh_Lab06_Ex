@@ -1,0 +1,10 @@
+import { useState } from 'react';
+import type { Post, PostProps } from '../types/post';
+function PostCard({ post }: PostProps) {
+  const [liked, setLiked] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [shared, setShared] = useState(false);
+  async function share() { try { if (navigator.share) await navigator.share({ title: `Evidence from ${post.username}`, text: post.caption, url: post.mediaUrl }); else await navigator.clipboard.writeText(post.mediaUrl); setShared(true); } catch { setShared(false); } }
+  return <article className="post"><header><strong>{post.username}</strong><small><time dateTime={post.createdAt}>{new Date(post.createdAt).toLocaleString()}</time></small></header><p>{post.caption}</p><a href={post.mediaUrl} target="_blank" rel="noreferrer">Open evidence media ↗</a><div className="actions"><button type="button" aria-pressed={liked} aria-label={`${liked ? 'Unlike' : 'Like'} post by ${post.username}`} onClick={() => setLiked(!liked)}>♡ {liked ? 'Liked' : 'Like'}</button><button type="button" aria-pressed={verified} aria-label={`${verified ? 'Remove verification from' : 'Verify'} post by ${post.username}`} onClick={() => setVerified(!verified)}>✓ {verified ? 'Verified' : 'Verify'}</button><button type="button" aria-pressed={shared} aria-label={`${shared ? 'Shared' : 'Share'} post by ${post.username}`} onClick={() => void share()}>↗ {shared ? 'Shared' : 'Share'}</button></div></article>;
+}
+export function PostStream({ posts }: { posts: Post[] }) { return <section aria-labelledby="stream-title"><div className="section-head"><div><span className="eyebrow">COMMUNITY EVIDENCE</span><h2 id="stream-title">Evidence stream</h2></div><span>{posts.length} posts</span></div>{posts.length ? <div className="post-list">{posts.map(post => <PostCard key={post._id} post={post} />)}</div> : <div className="empty panel"><span aria-hidden="true">◎</span><h3>No evidence posts yet</h3><p>Community submissions will appear here as they are received.</p></div>}</section>; }
