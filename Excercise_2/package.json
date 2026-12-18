@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "typecheck": "tsc --noEmit",
     "start:stdio": "tsx mcp-server/src/stdio.ts",
-    "start:http": "tsx mcp-server/src/http.ts"
+    "start:http": "tsx mcp-server/src/http.ts",
+    "qa": "tsx agent/src/runQa.ts"
   },
   "keywords": [],
   "author": "",

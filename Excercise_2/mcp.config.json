@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "lab6-custom": { "command": "npm", "args": ["run", "start:stdio"], "cwd": "Excercise_2" },
-    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp"] },
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp", "--isolated", "--headless"] },
     "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp"] }
   }
 }
