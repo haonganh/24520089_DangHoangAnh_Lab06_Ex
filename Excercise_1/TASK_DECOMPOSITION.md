@@ -6,7 +6,7 @@ All targets are under `Excercise_1/`. Execute tasks in order; update status and 
 | --- | --- | --- | --- | --- |
 | T01 | Done | `package.json`, `package-lock.json`, `tsconfig.json`, `.env.example` | Phase 1 | Express 5, Mongoose 8, AWS SDK, Firebase Admin and Zod installed; strict TypeScript passes; no legacy GridFS or browser Node form-data. |
 | T02 | Done | `server/config.ts`, `server/models/Post.ts` | T01 | Server-only storage configuration; Mongoose schema has required metadata fields, timestamps and descending createdAt index; no binary storage. |
-| T03 | Planned | `server/middleware/auth.ts`, `server/middleware/errorHandler.ts` | T01 | Missing/invalid Firebase Bearer token returns 401; async failures reach Express 5 error handler. |
+| T03 | Done | `server/middleware/auth.ts`, `server/middleware/errorHandler.ts` | T01 | Missing/invalid Firebase Bearer token returns 401; async failures reach Express 5 error handler. |
 | T04 | Planned | `server/routes/media.ts`, `server/app.ts`, `server/index.ts` | T02,T03 | Authenticated Zod-valid sign request; invalid MIME or size over 5MB returns 400; ContentType-bound R2/S3 PUT URL expires in 120 seconds; only upload and public URLs returned. |
 | T05 | Planned | `server/routes/posts.ts`, `server/app.ts` | T02,T03 | GET returns 20 latest metadata records; authenticated POST validates caption, username and CDN URL; no binary enters MongoDB. |
 | T06 | Planned | `src/components/MediaUpload.tsx`, `src/lib/firebase.ts`, `src/App.tsx`, `src/styles.css` | T04,T05 | Three steps: sign, direct PUT, metadata POST. File input uses `useId` label, keyboard access, disabled upload state, progressbar/live status, clear errors and visible focus meeting WCAG 2.2 AA. |
@@ -25,5 +25,6 @@ All targets are under `Excercise_1/`. Execute tasks in order; update status and 
 | T07 | No legacy multer | N/A | N/A | 2.3+, limit, magic bytes | N/A |
 
 Before each commit: run `npx tsc --noEmit`, build, inspect banned patterns and secrets, run applicable HTTP checks, then stage only that task's files. Prior Sprint 1 work remains in `Excercise_0/`.
+
 
 
