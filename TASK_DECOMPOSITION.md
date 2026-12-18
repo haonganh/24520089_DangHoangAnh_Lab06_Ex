@@ -1,6 +1,6 @@
 # Lab 6 task decomposition
 
-Status: planned. Tasks are executed in ID order, with one commit per task. The repository started empty; legacy fixes are enforced in the new implementation and verified by source inspection.
+Status: T01 complete; T02–T07 planned. Tasks are executed in ID order, with one commit per task. The repository started empty; legacy fixes are enforced in the new implementation and verified by source inspection.
 
 | ID | Task and exact files | Depends on | Verifiable acceptance criteria |
 | --- | --- | --- | --- |
