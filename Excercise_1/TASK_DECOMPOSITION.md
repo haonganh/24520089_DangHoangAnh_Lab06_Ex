@@ -9,7 +9,7 @@ All targets are under `Excercise_1/`. Execute tasks in order; update status and 
 | T03 | Done | `server/middleware/auth.ts`, `server/middleware/errorHandler.ts` | T01 | Missing/invalid Firebase Bearer token returns 401; async failures reach Express 5 error handler. |
 | T04 | Done | `server/routes/media.ts`, `server/app.ts`, `server/index.ts` | T02,T03 | Authenticated Zod-valid sign request; invalid MIME or size over 5MB returns 400; ContentType-bound R2/S3 PUT URL expires in 120 seconds; only upload and public URLs returned. |
 | T05 | Done | `server/routes/posts.ts`, `server/app.ts` | T02,T03 | GET returns 20 latest metadata records; authenticated POST validates caption, username and CDN URL; no binary enters MongoDB. |
-| T06 | Planned | `src/components/MediaUpload.tsx`, `src/lib/firebase.ts`, `src/App.tsx`, `src/styles.css` | T04,T05 | Three steps: sign, direct PUT, metadata POST. File input uses `useId` label, keyboard access, disabled upload state, progressbar/live status, clear errors and visible focus meeting WCAG 2.2 AA. |
+| T06 | Done | `src/components/MediaUpload.tsx`, `src/lib/firebase.ts`, `src/App.tsx`, `src/styles.css` | T04,T05 | Three steps: sign, direct PUT, metadata POST. File input uses `useId` label, keyboard access, disabled upload state, progressbar/live status, clear errors and visible focus meeting WCAG 2.2 AA. |
 | T07 | Planned | `server/middleware/uploadGuard.ts` | T01 | If avatar proxy is used, multer 2.3+ caps size at 5MB and validates JPEG/PNG/WebP magic bytes. Otherwise document as not applicable. |
 
 ## Verification checklist
@@ -25,6 +25,7 @@ All targets are under `Excercise_1/`. Execute tasks in order; update status and 
 | T07 | No legacy multer | N/A | N/A | 2.3+, limit, magic bytes | N/A |
 
 Before each commit: run `npx tsc --noEmit`, build, inspect banned patterns and secrets, run applicable HTTP checks, then stage only that task's files. Prior Sprint 1 work remains in `Excercise_0/`.
+
 
 
 
