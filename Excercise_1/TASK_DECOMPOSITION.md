@@ -1,16 +1,16 @@
 ﻿# Lab 6 task decomposition
 
-Status: T01-T07 complete. Tasks are executed in ID order, with one commit per task. The repository started empty; legacy fixes are enforced in the new implementation and verified by source inspection.
+Status: **T01-T07 complete.** All paths below are relative to `Excercise_1/`, except the repository-level `.gitignore`. The repository started empty, so legacy fixes were enforced in the new implementation.
 
-| ID | Task and exact files | Depends on | Verifiable acceptance criteria |
-| --- | --- | --- | --- |
-| T01 | Bootstrap React 19, Vite, strict TypeScript, dependencies, example environment: `package.json`, `package-lock.json`, `index.html`, `tsconfig.json`, `tsconfig.app.json`, `vite.config.ts`, `.gitignore`, `.env.example`, `src/vite-env.d.ts`, `src/main.tsx`, `src/App.tsx` | Phase 1 | `createRoot` renders `App` inside `StrictMode`; strict typecheck and build pass; no hardcoded credentials. |
-| T02 | Define runtime contracts: `src/types/post.ts`, `src/types/story.ts`, `src/types/auth.ts` | T01 | Zod v4 `safeParse` schemas cover posts, stories, credentials, and registration; inferred types contain no `any`. |
-| T03 | Implement Firebase and auth boundary: `src/lib/firebase.ts`, `src/hooks/useAuth.ts` | T02 | Modular Firebase imports; all config comes from `VITE_*`; auth listener subscribes once and unsubscribes; invalid external user data cannot enter app state. |
-| T04 | Implement realtime delta hook: `src/hooks/useSocialFeed.ts`, `src/hooks/usePusherDelta.ts` | T02 | `inserted` payload uses `PostSchema.safeParse`; duplicate `_id` is ignored; channel, subscription, and connection are fully cleaned up; no full-feed refetch. |
-| T05 | Build accessible feed UI: `src/components/StoriesStrip.tsx`, `src/components/PostStream.tsx`, `src/App.tsx`, `src/styles.css` | T02, T04 | Stories are named; posts use stable keys; Like, Verify, Share are keyboard operable buttons with dynamic labels and pressed states; focus is visible; text and controls meet WCAG 2.2 AA contrast, target size, and semantics. |
-| T06 | Build accessible evidence form and dialog: `src/components/EvidenceUploadForm.tsx`, `src/components/EvidenceDialog.tsx`, `src/App.tsx`, `src/styles.css` | T05 | Native form submission and browser `FormData`; each input has a `useId` linked label; dialog has an accessible name, closes by keyboard, and returns focus; status is announced; no manual multipart headers. |
-| T07 | Add auth dialog and validated submission: `src/components/AuthDialog.tsx`, `src/App.tsx`, `src/styles.css` | T03, T06 | Login and registration validate with Zod before Firebase calls; native forms, linked labels, keyboard accessible dialog, visible focus, and announced errors satisfy WCAG 2.2 AA. |
+| ID | Status | Commit | Task and exact files | Depends on | Verifiable acceptance criteria |
+| --- | --- | --- | --- | --- | --- |
+| T01 | Done | `56fb25d` | Bootstrap React 19, Vite, strict TypeScript, dependencies, example environment: `package.json`, `package-lock.json`, `index.html`, `tsconfig.json`, `tsconfig.app.json`, `vite.config.ts`, `.env.example`, `src/vite-env.d.ts`, `src/main.tsx`, `src/App.tsx`; repository `.gitignore` | Phase 1 | `createRoot` renders `App` inside `StrictMode`; strict typecheck and build pass; no hardcoded credentials. |
+| T02 | Done | `6129673` | Define runtime contracts: `src/types/post.ts`, `src/types/story.ts`, `src/types/auth.ts` | T01 | Zod v4 `safeParse` schemas cover posts, stories, credentials, and registration; inferred types contain no `any`. |
+| T03 | Done | `84f1b8a` | Implement Firebase and auth boundary: `src/lib/firebase.ts`, `src/hooks/useAuth.ts` | T02 | Modular Firebase imports; all config comes from `VITE_*`; auth listener subscribes once and unsubscribes; invalid external user data cannot enter app state. |
+| T04 | Done | `39d1282` | Implement realtime delta hook: `src/hooks/useSocialFeed.ts`, `src/hooks/usePusherDelta.ts` | T02 | `inserted` payload uses `PostSchema.safeParse`; duplicate `_id` is ignored; channel, subscription, and connection are fully cleaned up; no full-feed refetch. |
+| T05 | Done | `1675620` | Build accessible feed UI: `src/components/StoriesStrip.tsx`, `src/components/PostStream.tsx`, `src/App.tsx`, `src/styles.css` | T02, T04 | Stories are named; posts use stable keys; Like, Verify, Share are keyboard operable buttons with dynamic labels and pressed states; focus is visible; text and controls meet WCAG 2.2 AA contrast, target size, and semantics. |
+| T06 | Done | `8c9a381` | Build accessible evidence form and dialog: `src/components/EvidenceUploadForm.tsx`, `src/components/EvidenceDialog.tsx`, `src/App.tsx`, `src/styles.css` | T05 | Native form submission and browser `FormData`; each input has a `useId` linked label; dialog has an accessible name, closes by keyboard, and returns focus; status is announced; no manual multipart headers. |
+| T07 | Done | `42590d3` | Add auth dialog and validated submission: `src/components/AuthDialog.tsx`, `src/App.tsx`, `src/styles.css` | T03, T06 | Login and registration validate with Zod before Firebase calls; native forms, linked labels, keyboard accessible dialog, visible focus, and announced errors satisfy WCAG 2.2 AA. |
 
 ## Verification matrix
 
@@ -26,10 +26,10 @@ Status: T01-T07 complete. Tasks are executed in ID order, with one commit per ta
 
 `src/hooks/useSocialFeed.ts` follows the Sprint 1 code contract. `src/hooks/usePusherDelta.ts` exports a wrapper around that hook so both named specifications are met without duplicate subscriptions.
 
-For every task: run `npx tsc --noEmit` and `npm run build`, inspect for secrets, JSX logging, and missing keys, update its status here, then stage and commit only that task's files.
+## Completed verification
 
-
-
-
-
-
+- `npx tsc --noEmit`: passed with zero errors.
+- `npm run build`: passed after moving the project into `Excercise_1/`.
+- Source inspection: no hardcoded credentials, `console.log` in JSX, or missing post/story keys found.
+- WCAG 2.2 AA: semantic controls, labels, dialog names, and visible focus were implemented. Automated or manual accessibility auditing has not been completed, so full conformance is not yet verified.
+- Runtime integrations need values from `.env.example`; the local shell runs without them. Public deployment is disabled; use the local Vite server to test.
