@@ -1,0 +1,3 @@
+# Exercise 3 scoped agent rules
+
+These rules apply within `Excercise_3/` and take precedence over root `AGENTS.md` for this package. Use MCP v2 split packages and `zod/v4`, explicit `registerTool` schemas and recoverable structured error frames. Reserve stdio stdout for JSON-RPC; use stderr for diagnostics. Bind HTTP to `127.0.0.1` and reject disallowed Origin headers. Bound `ToolLoopAgent` to `isStepCount(15)` and require human approval before `applyPatch` writes. Run `npm run typecheck`, `npm run lint`, `npm run test`, and `npx playwright test` before merging; document any unavailable browser check.
