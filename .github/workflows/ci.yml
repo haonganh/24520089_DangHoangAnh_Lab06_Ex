@@ -1,0 +1,37 @@
+name: Exercise 3 verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Excercise_3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            Excercise_3/package-lock.json
+            Excercise_0/package-lock.json
+      - name: Install audit dependencies
+        run: npm ci
+      - name: Install Sprint 1 dependencies
+        run: npm ci
+        working-directory: Excercise_0
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: TypeScript gate
+        run: npm run typecheck
+      - name: ESLint gate
+        run: npm run lint
+      - name: Vitest gate
+        run: npm run test
+      - name: Playwright E2E gate
+        run: npx playwright test

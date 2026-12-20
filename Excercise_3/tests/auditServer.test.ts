@@ -23,7 +23,9 @@ beforeAll(async () => {
 afterAll(async () => { await client?.close(); await new Promise<void>(resolve => server?.close(() => resolve())); if (fixture) await rm(fixture, { recursive: true, force: true }); });
 describe('MCP audit tools', () => {
   it('reports planted secrets and Heroku URLs as structured errors', async () => {
-    await writeFile(join(fixture, 'src', 'leak.ts'), 'const API_KEY = "sk_test_1234567890abcdef";\nconst endpoint = "https://demo.herokuapp.com";\n');
+    const fakeKey = 'sk_' + 'test_1234567890abcdef';
+    const fakeUrl = 'https://demo.' + 'herokuapp.com';
+    await writeFile(join(fixture, 'src', 'leak.ts'), `const API_KEY = "${fakeKey}";\nconst endpoint = "${fakeUrl}";\n`);
     await writeFile(join(fixture, '.env'), 'FAKE_TOKEN=fixture-only');
     const result = await call('check_env_leaks', fixture);
     expect(result.isError).toBe(true); expect(result.structuredContent).toMatchObject({ clean: false });
