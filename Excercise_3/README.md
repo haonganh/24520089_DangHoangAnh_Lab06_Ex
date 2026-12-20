@@ -27,4 +27,4 @@ Copy `.env.example` to a local `.env` only when needed; never commit real creden
 - Vitest passed 4 tests using deliberately planted fake secret, Heroku URL, clickable div, unnamed button, clean fixture and invalid Origin. MCP tool results included `isError` and `structuredContent` when defects were found.
 - Playwright E2E passed 3 tests against the Sprint 1 Vite app using installed Chrome. It verified headings/landmarks, labelled dialogs, Escape and focus behavior, and Like/Verify/Share names, focus and dynamic `aria-pressed` in the real `PostStream` component.
 - An ARIA snapshot from Playwright contained the Evidence stream heading. Playwright MCP `browser_snapshot` was attempted but its separate browser launch did not complete on this Windows host. That MCP-specific check and a full WCAG 2.2 AA audit remain open.
-- GitHub Actions runs the four gates on Ubuntu, installing Chromium for Playwright. Check the workflow result before treating CI as passing on GitHub.
+- GitHub Actions run `50610566464` completed successfully on Ubuntu: install, TypeScript, ESLint, Vitest and Playwright E2E all passed.
