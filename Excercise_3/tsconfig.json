@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","module":"NodeNext","moduleResolution":"NodeNext","strict":true,"noEmit":true,"skipLibCheck":true,"esModuleInterop":true,"types":["node","vitest/globals"],"noUncheckedIndexedAccess":true},"include":["src/**/*.ts","mcp-audit-server/src/**/*.ts","agent/**/*.ts","tests/**/*.ts","vitest.config.ts","playwright.config.ts"]}
