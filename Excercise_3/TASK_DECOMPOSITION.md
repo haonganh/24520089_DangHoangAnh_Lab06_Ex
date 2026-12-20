@@ -5,7 +5,7 @@ Status: Phase 1 planned. Work in task order, commit each task separately, and ke
 | ID | Status | Exact target files | Depends on | Verifiable acceptance |
 | --- | --- | --- | --- | --- |
 | T01 | Done | `Excercise_3/package.json`, `package-lock.json`, `tsconfig.json`, `.env.example`, `eslint.config.mjs`, `vitest.config.ts`, `playwright.config.ts` | Phase 1 | Strict TypeScript, ESLint, Vitest, Playwright commands exist and pass at scaffold stage; MCP v2 split SDK and Zod v4 only. |
-| T02 | Planned | `Excercise_3/mcp-audit-server/src/audits.ts`, `index.ts`, `stdio.ts` | T01 | Explicit `registerTool` contracts for `check_env_leaks` and `audit_wcag_buttons`; clean and defect outputs have text + structured content; failures set `isError`; stdio stdout has only JSON-RPC. |
+| T02 | Done | `Excercise_3/mcp-audit-server/src/audits.ts`, `index.ts`, `stdio.ts` | T01 | Explicit `registerTool` contracts for `check_env_leaks` and `audit_wcag_buttons`; clean and defect outputs have text + structured content; failures set `isError`; stdio stdout has only JSON-RPC. |
 | T03 | Planned | `Excercise_3/mcp-audit-server/src/http.ts` | T02 | Streamable HTTP binds `127.0.0.1`; mismatched Origin returns 403; same tool contracts work over HTTP. |
 | T04 | Planned | `Excercise_3/agent/mcpTools.ts`, `qaAgent.ts` | T02 | Agent tool wrappers call MCP audit server; `stopWhen: isStepCount(15)`; `applyPatch` requires `user-approval` and cannot write silently. |
 | T05 | Planned | `Excercise_3/tests/auditServer.test.ts` | T02,T03 | Vitest plants a fake secret, Heroku URL, clickable div and unlabelled button; both audits return `isError` and structured findings; clean fixtures pass; HTTP origin mismatch is 403. |
@@ -25,4 +25,5 @@ Status: Phase 1 planned. Work in task order, commit each task separately, and ke
 | T07 | Document precedence | All four in CI | Final scan | Final scan | Final scan | Record evidence |
 
 Verification before every commit: run all configured gates that can execute at that stage, inspect for banned imports/stdout logging/secrets, update the task status, then stage only files for that task. Exercise 3.2 emphasizes evidence-based verification rather than unverified code generation; no labor-market statistics are asserted here.
+
 
